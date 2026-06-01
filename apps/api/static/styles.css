@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark;
+  --bg: #10110f;
+  --panel: #191b18;
+  --panel-soft: #20241f;
+  --border: #343a33;
+  --text: #f4f1e8;
+  --muted: #a6aea2;
+  --green: #a6f08c;
+  --yellow: #f7d774;
+  --orange: #f39a63;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at top right, #213023 0, var(--bg) 42rem);
+  color: var(--text);
+  font: 16px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+header, main, footer { width: min(1120px, calc(100% - 32px)); margin: auto; }
+header { padding: 70px 0 36px; }
+h1 { font-size: clamp(2.6rem, 7vw, 5.8rem); line-height: .94; letter-spacing: -.1em; margin: 10px 0 20px; max-width: 760px; }
+h2, h3, p { margin-top: 0; }
+h2 { letter-spacing: -.06em; }
+.lede { max-width: 720px; color: var(--muted); font-size: 1.15rem; }
+.eyebrow { color: var(--green); font-size: .74rem; letter-spacing: .16em; margin-bottom: 8px; }
+.system, .badge { display: inline-block; border: 1px solid var(--border); border-radius: 99px; color: var(--muted); padding: 7px 12px; font-size: .76rem; }
+.panel { background: color-mix(in srgb, var(--panel), transparent 4%); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+.intro { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; }
+.intro > p { grid-column: 1 / -1; color: var(--muted); max-width: 850px; }
+.badge { align-self: start; color: var(--yellow); }
+.workspace { display: grid; grid-template-columns: 300px 1fr; gap: 16px; margin: 16px 0; }
+.controls { display: grid; gap: 13px; }
+label { color: var(--muted); display: grid; gap: 5px; font-size: .8rem; }
+input, select, button { border: 1px solid var(--border); border-radius: 8px; background: var(--panel-soft); color: var(--text); font: inherit; padding: 9px; width: 100%; }
+textarea { border: 1px solid var(--border); border-radius: 8px; background: var(--panel-soft); color: var(--text); font: inherit; padding: 9px; resize: vertical; width: 100%; }
+button { background: var(--green); border-color: var(--green); color: #172016; cursor: pointer; font-weight: 800; margin-top: 6px; }
+button:disabled { cursor: wait; opacity: .72; }
+.results { min-width: 0; }
+.results.updated { animation: result-pulse .55s ease-out; }
+.results-head { display: flex; gap: 56px; }
+.results-head h2 { font-size: 2rem; margin-bottom: 8px; }
+.chart-shell { align-items: end; background: #121411; border-radius: 10px; display: flex; height: 280px; margin: 22px 0; overflow: hidden; padding: 16px; }
+.chart { align-items: end; display: flex; gap: 2px; height: 100%; width: 100%; }
+.bar { background: linear-gradient(var(--green), #4e8b58); border-radius: 2px 2px 0 0; flex: 1; min-width: 1px; transition: height .3s ease; }
+.summary { color: var(--muted); }
+.microcopy { color: var(--muted); font-size: .74rem; margin-bottom: 0; }
+.status { color: var(--green); font-size: .78rem; margin-bottom: 10px; }
+.status.error { color: var(--orange); }
+code { color: var(--yellow); font-size: .78rem; }
+.badge.real { color: var(--green); }
+.divider { margin-top: 16px; }
+.divider p { color: var(--muted); max-width: 760px; }
+.divider .eyebrow { color: var(--yellow); margin-bottom: 8px; }
+pre { background: #121411; border-radius: 8px; color: var(--yellow); min-height: 54px; overflow-wrap: anywhere; padding: 12px; white-space: pre-wrap; }
+.code-link { display: inline-block; font-size: .78rem; margin-top: 4px; }
+.learn { margin-bottom: 16px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+article { background: var(--panel-soft); border-radius: 10px; padding: 16px; }
+article p { color: var(--muted); font-size: .85rem; margin-bottom: 0; }
+footer { color: var(--muted); display: flex; justify-content: space-between; padding: 12px 0 40px; font-size: .8rem; }
+a { color: var(--green); }
+@media (max-width: 760px) {
+  header { padding-top: 42px; }
+  .workspace, .cards { grid-template-columns: 1fr; }
+  .chart-shell { height: 220px; }
+}
+@keyframes result-pulse {
+  0% { border-color: var(--green); box-shadow: 0 0 0 2px color-mix(in srgb, var(--green), transparent 50%); }
+  100% { border-color: var(--border); box-shadow: none; }
+}

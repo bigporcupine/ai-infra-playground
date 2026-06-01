@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Infra Playground</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">LOCAL-FIRST LABS FOR MACOS</p>
+      <h1>AI Infra Playground</h1>
+      <p class="lede">
+        Change the knobs. Watch the cache grow. Learn what an inference server
+        keeps in memory while a model generates tokens.
+      </p>
+      <div id="system" class="system">Checking this machine...</div>
+    </header>
+
+    <main>
+      <section class="panel intro">
+        <div>
+          <p class="eyebrow">LAB 02</p>
+          <h2>Write a Real KV Cache</h2>
+        </div>
+        <span class="badge real">REAL ATTENTION</span>
+        <p>
+          During inference, each transformer layer stores key and value vectors
+          for earlier tokens. Reusing them avoids recomputing the full prefix on
+          every decode step. Run an actual tiny Transformer, compare cached and
+          uncached decoding, then open the implementation and change it.
+        </p>
+      </section>
+
+      <section class="workspace real-workspace">
+        <form id="benchmark-controls" class="panel controls">
+          <h2>Real Inference</h2>
+          <label>
+            Prompt
+            <textarea name="prompt" rows="4" maxlength="96">KV cache makes decoding</textarea>
+          </label>
+          <label>
+            New tokens
+            <input name="max_new_tokens" type="number" value="24" min="1" max="48" />
+          </label>
+          <button id="benchmark-button" type="submit">Compare real inference</button>
+          <p class="microcopy">
+            Runs a decoder-only Transformer twice: once with your cache and once
+            while discarding it.
+          </p>
+        </form>
+
+        <section id="benchmark-results" class="panel results">
+          <div class="results-head">
+            <div>
+              <p class="eyebrow">CACHED DECODE</p>
+              <h2 id="cached-ms">--</h2>
+            </div>
+            <div>
+              <p class="eyebrow">UNCACHED DECODE</p>
+              <h2 id="uncached-ms">--</h2>
+            </div>
+            <div>
+              <p class="eyebrow">ATTENTION WORK SAVED</p>
+              <h2 id="work-saved">--</h2>
+            </div>
+          </div>
+          <p class="eyebrow">GENERATED TOKEN BYTES</p>
+          <pre id="generated-text">Run the benchmark to generate tokens.</pre>
+          <p id="benchmark-summary" class="summary">
+            The model uses deterministic initialized weights so its language is
+            intentionally nonsense. Its attention and cache operations are real.
+          </p>
+          <p id="benchmark-status" class="status" aria-live="polite">Ready to compare.</p>
+          <code class="code-link">Edit playground/experiments/kv_cache_real.py</code>
+        </section>
+      </section>
+
+      <section class="panel divider">
+        <p class="eyebrow">SUPPORTING CALCULATOR</p>
+        <h2>Estimate a production model's cache size</h2>
+        <p>
+          After running the real implementation above, use this calculator to
+          scale the same tensor dimensions up to a larger model.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <form id="estimator-controls" class="panel controls">
+          <h2>Size Controls</h2>
+          <label>Layers <input name="layers" type="number" value="32" min="1" max="256" /></label>
+          <label>KV heads <input name="kv_heads" type="number" value="8" min="1" max="256" /></label>
+          <label>Head dimension <input name="head_dim" type="number" value="128" min="1" max="1024" /></label>
+          <label>Prompt tokens <input name="prompt_tokens" type="number" value="128" min="0" max="32768" /></label>
+          <label>Generated tokens <input name="generated_tokens" type="number" value="128" min="1" max="4096" /></label>
+          <label>Batch size <input name="batch_size" type="number" value="1" min="1" max="128" /></label>
+          <label>
+            Precision
+            <select name="precision">
+              <option value="fp16">FP16 / BF16 (2 bytes)</option>
+              <option value="fp32">FP32 (4 bytes)</option>
+              <option value="int8">INT8 (1 byte)</option>
+            </select>
+          </label>
+          <button id="run-button" type="submit">Estimate cache size</button>
+        </form>
+
+        <section id="results" class="panel results">
+          <div class="results-head">
+            <div>
+              <p class="eyebrow">ESTIMATED MEMORY</p>
+              <h2 id="total">--</h2>
+            </div>
+            <div>
+              <p class="eyebrow">PER TOKEN</p>
+              <h2 id="per-token">--</h2>
+            </div>
+          </div>
+          <div class="chart-shell">
+            <div id="chart" class="chart"></div>
+          </div>
+          <p id="summary" class="summary">Run the estimator to see cache growth.</p>
+          <p id="status" class="status" aria-live="polite">Ready to estimate.</p>
+          <code id="formula">KV cache = 2 × layers × tokens × KV heads × head dimension × bytes</code>
+        </section>
+      </section>
+
+      <section class="panel learn">
+        <p class="eyebrow">WHAT TO TRY</p>
+        <h2>Build intuition one knob at a time</h2>
+        <div class="cards">
+          <article>
+            <h3>Double the context</h3>
+            <p>Memory grows linearly with the number of cached tokens.</p>
+          </article>
+          <article>
+            <h3>Increase the batch</h3>
+            <p>Each active sequence needs its own KV-cache allocation.</p>
+          </article>
+          <article>
+            <h3>Change KV heads</h3>
+            <p>Grouped-query attention reduces cache cost by storing fewer KV heads.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Open source · MIT licensed</span>
+      <a href="/docs">API docs</a>
+    </footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
